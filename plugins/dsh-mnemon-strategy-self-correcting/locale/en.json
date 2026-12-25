@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Self-correction",
+    "description": "Reflect at turn end, fact-check candidate corrections against the transcript and existing memory, and record them to a durable ledger."
+  }
+}

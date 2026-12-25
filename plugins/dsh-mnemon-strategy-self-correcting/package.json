@@ -1,0 +1,60 @@
+{
+  "name": "dsh-mnemon-strategy-self-correcting",
+  "version": "0.1.0",
+  "description": "Turn-end reflection guidance that fact-checks candidate corrections against the transcript and existing memory and records them to a durable dated ledger; additive in-turn guidance only, no background tasks or new write authority.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "lib",
+    "locale",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsdown",
+    "test": "vitest run",
+    "verify": "pnpm typecheck && pnpm test && pnpm build"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1 || >=4.2.0-alpha.1 <5.0.0-0",
+    "dsh-mnemon": "^0.5.17"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "dsh-mnemon": "workspace:*",
+    "dsh-mnemon-strategy-default-three-tier": "workspace:*",
+    "tsdown": "^0.22.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "tag": "latest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xxxiamcjxxx/dsh-mnemon.git",
+    "directory": "plugins/dsh-mnemon-strategy-self-correcting"
+  },
+  "homepage": "https://github.com/xxxiamcjxxx/dsh-mnemon/tree/main/plugins/dsh-mnemon-strategy-self-correcting#readme",
+  "bugs": {
+    "url": "https://github.com/xxxiamcjxxx/dsh-mnemon/issues"
+  }
+}
